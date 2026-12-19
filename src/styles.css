@@ -704,20 +704,10 @@ kbd {
 
 .mosaic-block {
   margin-top: 8px;
-  display: grid;
-  grid-template-columns: repeat(11, 1fr);
-  gap: 0;
-  border-radius: 5px;
-  overflow: hidden;
-  height: 76px;
-  border: 1px solid rgba(18, 22, 34, 0.08);
+  width: min(100%, 220px);
+  height: 32px;
+  background: var(--ink);
 }
-
-.m-cell { display: block; }
-.m-1 { background: #e8ecef; }
-.m-2 { background: #bcc4ce; }
-.m-3 { background: #77808e; }
-.m-4 { background: #3f4654; }
 
 /* Alternate live modes inside the aperture */
 .aperture-media {
@@ -2096,10 +2086,6 @@ kbd {
 
   .mac-content {
     padding: 12px 14px 14px;
-  }
-
-  .mosaic-block {
-    height: 52px;
   }
 
   .spec-strip-4,

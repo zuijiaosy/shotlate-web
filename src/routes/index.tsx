@@ -205,7 +205,7 @@ function Home() {
                   ? '1–7 标注实机渲染 · 矩形、箭头、序号说明、马赛克、文字'
                   : annotateTab === 'toolbar'
                     ? '纯图标工具栏 · 悬停 500ms 改单键快捷键'
-                    : '马赛克工具 [4] · 格子与毛玻璃两种遮挡'}
+                    : '马赛克 [4] · 默认框选，也可用画笔涂抹'}
               </span>
               <div className="specimen-tabs" role="tablist" aria-label="标注样本切换">
                 <button
@@ -233,7 +233,7 @@ function Home() {
                   className={annotateTab === 'mosaic' ? 'is-active' : ''}
                   onClick={() => setAnnotateTab('mosaic')}
                 >
-                  马赛克与毛玻璃
+                  纯色马赛克
                 </button>
               </div>
             </div>
@@ -262,8 +262,8 @@ function Home() {
                 className="shot"
                 src="/shots/mosaic.webp"
                 width={1400}
-                height={680}
-                alt="恢复码被格子马赛克遮住，按钮被毛玻璃遮住"
+                height={920}
+                alt="用红色矩形遮住恢复码，用蓝色画笔涂掉个人资料中的姓名"
                 loading="lazy"
                 decoding="async"
               />
@@ -277,7 +277,7 @@ function Home() {
             </div>
             <div>
               <h3>马赛克与放大镜</h3>
-              <p>马赛克（4）可涂抹或框选，提供格子与毛玻璃；放大镜（5）把局部放大 2 倍并用连线标出，两圆可独立拖动。</p>
+              <p>马赛克（4）默认框选，也可涂抹。两种方式都用不透明纯色遮盖，颜色可自选。放大镜（5）把局部放大 2 倍，两个圆可独立拖动。</p>
             </div>
             <div>
               <h3>序号直接带说明</h3>

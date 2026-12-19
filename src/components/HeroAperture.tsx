@@ -20,22 +20,13 @@ type ApertureMode = 'translate' | 'annotate' | 'mosaic' | 'magnifier' | 'ocr' | 
 const MODE_META: Record<ApertureMode, { dim: string; label: string; keyHint: string }> = {
   translate: { dim: '1120 × 440', label: '原位翻译对照', keyHint: 'Y' },
   annotate: { dim: '960 × 450', label: '7 种标注与序号说明', keyHint: '1' },
-  mosaic: { dim: '700 × 340', label: '格子与毛玻璃马赛克', keyHint: '4' },
+  mosaic: { dim: '700 × 460', label: '纯色马赛克 · 框选或涂抹', keyHint: '4' },
   magnifier: { dim: '700 × 360', label: '窗口高亮与像素取色', keyHint: '5' },
   ocr: { dim: '960 × 440', label: '本机 OCR（编辑后再复制）', keyHint: 'X' },
   pin: { dim: '630 × 300', label: '贴图浮窗 · 划词与再标注', keyHint: 'T' },
   scroll: { dim: '420 × 2204', label: '长截图 · 固定栏只留一次', keyHint: 'S' },
   gif: { dim: '1280 × 614', label: '15 fps 录制 GIF / 完整流程', keyHint: 'G' },
 }
-
-// 11x5 pixel mosaic mask resembling real screenshot redaction.
-const MOSAIC_CELLS = [
-  1, 3, 2, 4, 1, 2, 4, 3, 1, 2, 4,
-  2, 4, 3, 1, 3, 4, 1, 2, 4, 3, 1,
-  3, 1, 4, 2, 4, 1, 3, 4, 2, 1, 3,
-  1, 2, 1, 4, 2, 3, 4, 1, 3, 4, 2,
-  4, 3, 2, 1, 3, 2, 1, 4, 2, 1, 3,
-]
 
 export function HeroAperture() {
   const [mode, setMode] = useState<ApertureMode>('translate')
@@ -148,11 +139,7 @@ export function HeroAperture() {
                   <div className="annot-box">
                     <div className="mac-title">Recovery code</div>
                     <div className="mac-desc">Verify within 24 hours</div>
-                    <div className="mosaic-block" aria-label="马赛克遮挡区域">
-                      {MOSAIC_CELLS.map((v, i) => (
-                        <span key={i} className={`m-cell m-${v}`} />
-                      ))}
-                    </div>
+                    <div className="mosaic-block" role="img" aria-label="恢复码已用纯色遮盖" />
                   </div>
                 </div>
               </div>
@@ -198,11 +185,7 @@ export function HeroAperture() {
                   <div className={`result-box ${translated ? 'is-zh' : ''}`}>
                     <div className="mac-title">{translated ? '恢复码' : 'Recovery code'}</div>
                     <div className="mac-desc">{translated ? '24 小时内验证以保持访问' : 'Verify within 24 hours'}</div>
-                    <div className="mosaic-block" aria-hidden="true">
-                      {MOSAIC_CELLS.map((v, i) => (
-                        <span key={i} className={`m-cell m-${v}`} />
-                      ))}
-                    </div>
+                    <div className="mosaic-block" aria-hidden="true" />
                   </div>
                 </div>
               </div>
@@ -214,7 +197,7 @@ export function HeroAperture() {
           </div>
         ) : mode === 'mosaic' ? (
           <div className="aperture-media">
-            <img src="/shots/mosaic.webp" width={1400} height={680} alt="Shotlate 马赛克实机截图：格子与毛玻璃两种遮挡效果" />
+            <img src="/shots/mosaic.webp" width={1400} height={920} alt="用红色矩形遮住恢复码，用蓝色画笔涂掉个人资料中的姓名" />
           </div>
         ) : mode === 'magnifier' ? (
           <div className="aperture-media">

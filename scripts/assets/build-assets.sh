@@ -27,12 +27,12 @@ webp "$work/ui/01-hover-window-magnifier.png" magnifier "-crop 1400x720+40+30 +r
 webp "$work/ui/03-selected.png" selected "-crop 1880x800+0+30 +repage -resize 1600x"
 webp "$work/ui/08-after-escape-steps.png" annotate "-crop 1880x880+0+30 +repage -resize 1600x"
 webp "$work/ui/12-ocr-panel.png" ocr "-crop 1920x880+0+30 +repage -resize 1600x"
-webp "$work/ui/14-blur-mosaic-renumbered.png" mosaic "-crop 1400x680+40+30 +repage -resize 1400x"
+webp "$work/ui/14-solid-mosaic-renumbered.png" mosaic "-crop 1400x920+40+30 +repage -resize 1400x"
 magick -quiet "$work/ui/03-selected.png" -crop 1880x800+0+30 +repage -resize 1344x630^ -gravity northwest -crop 1200x630+0+0 +repage -strip "$out/../og.png"
 
 # Clip of the capture flow.
 list="$work/flow.txt"; : > "$list"
-for f in 01-hover-window-magnifier 02-selecting 03-selected 04-rectangle-selected 05-mosaic-brush 06-numbers 08-after-escape-steps 12-ocr-panel 12-ocr-panel; do
+for f in 01-hover-window-magnifier 02-selecting 03-selected 04-rectangle-selected 05-mosaic-rect 06-numbers 08-after-escape-steps 12-ocr-panel 12-ocr-panel; do
   magick -quiet "$work/ui/$f.png" -crop 1920x920+0+30 +repage -resize 1280x614! "$work/f-$f.png"
   printf "file '%s'\nduration 1.3\n" "$work/f-$f.png" >> "$list"
 done
